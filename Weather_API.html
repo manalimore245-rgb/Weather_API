@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .container:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #0984e3;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #74b9ff;
+            transform: scale(1.05);
+        }
+
+        .weather-box {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            transition: 0.3s;
+        }
+
+        .city {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .temp {
+            font-size: 26px;
+            margin: 5px 0;
+        }
+
+        .desc {
+            font-size: 18px;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Weather App</h2>
+        <input type="text" id="city" placeholder="Enter city name">
+        <button onclick="WeatherData()">Get Weather</button>
+        <div class="weather-box" id="weather"></div>
+    </div>
+
+    <script>
+        function WeatherData() {
+            let city = document.getElementById("city").value.trim();
+            if (city === "") {
+                document.getElementById("weather").innerHTML = "<p>Please enter a city name 🌍</p>";
+                return;
+            }
+
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=f86b88571ea141926572fc3aa3d02940&units=metric`)
+                .then(res => res.json())
+                .then(data => {
+                    show(data);
+                });
+        }
+        function show(data) {
+            document.getElementById("weather").innerHTML = `
+        <div class="city">${data.name}</div>
+        <div class="temp">${data.main.temp}°C</div>
+        <div class="desc">${data.weather[0].description}</div>
+      `;
+        }
+    </script>
+</body>
+
+</html>
